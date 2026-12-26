@@ -1,0 +1,394 @@
+% Compile twice with pdflatex. No bibliography processor or external figures.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[left=27mm,right=27mm,top=26mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr,booktabs}
+\definecolor{accent}{HTML}{00655D}
+\definecolor{ink}{HTML}{192D43}
+\usepackage[colorlinks=true,allcolors=accent,pdftitle={Definability and reconstruction in random power magmas}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{accent}POWER MAGMAS\quad /\quad REVIEW DRAFT}
+\fancyhead[R]{\small\sffamily\color{ink}Integrated draft 1.1\quad 27 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Inclusion and reconstruction}
+\fancyfoot[R]{\sffamily\color{accent}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{1.15em}
+\newcommand{\heading}[1]{\par\medskip\noindent{\large\bfseries\color{accent}#1}\par\smallskip\noindent\ignorespaces}
+\newcommand{\Pow}{\mathcal P^{+}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\Sigma}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newcommand{\ph}{\varphi}
+\linespread{1.06}
+\raggedbottom
+\newcommand{\Top}{\operatorname{Top}}
+\newcommand{\Inc}{\operatorname{Inc}}
+\newcommand{\At}{\operatorname{At}}
+\begin{document}
+
+{\noindent\LARGE\bfseries\color{ink}Definability and reconstruction\\[2pt]in random power magmas\par}
+\medskip
+\noindent\textbf{Abstract.}
+For almost every labelled finite magma $S$, every isomorphism from its power magma to that of an arbitrary magma acts on all nonempty subsets by direct image under a unique isomorphism of the underlying magmas. A fixed first-order formula recovers inclusion from multiplication alone. Both assertions have exponentially small failure probability. The proof gives two right factors per point that test membership in all subsets. We also determine the minimum number of quantifiers for recognizing singletons with high probability and give a two-quantifier test with no false positives on any magma of size at least three.
+
+\heading{1\quad What can the product remember?}
+A magma $S$ is a nonempty set with a binary operation. Its power magma $\Pow(S)$ consists of the nonempty subsets under $AX=\{ax:a\in A,\,x\in X\}$. Write $Z^2=ZZ$ and $aX=\{a\}X$. Suppose we are given the multiplication table of $\Pow(S)$ with its labels removed. Can we recover the points? Can we tell which points lie in a given subset?
+
+The question arose from a discussion of \v{S}pan\v{e}l [5]. Here each output is recorded only as present or absent. Even identifying the points can fail. If all products on $\{0,a\}$ equal $0$, transposing $\{a\}$ and $\{0,a\}$ preserves the power table. Yet any magma with this power table has two points and constant product, so its isomorphism type is determined.
+
+A class of semigroups is \emph{globally determined} if the power semigroup determines the isomorphism type within that class. It is \emph{strongly globally determined} if every such power isomorphism preserves singletons [4, Problems 1.1--1.2]. Li, Tringali and Wang [3] give finite semigroups of distinct isomorphism types with isomorphic power semigroups. For an inverse semigroup and an arbitrary semigroup target, Liu and Tringali [4, Theorem 3.5] obtain an injective homomorphism describing the action on singletons. When both are inverse semigroups this correspondence is bijective [4, Corollary 3.6].
+
+We choose all $n^2$ table entries on $S=[n]=\{0,\ldots,n-1\}$ independently and uniformly. Theorem~\ref{main} determines the action on \emph{every} subset, with no assumptions on the target beyond having a binary operation. The estimates rely on independence and give no conclusion for uniform random semigroups.
+
+Murski\u{\i}'s theorem [1, p.~3] implies that almost every base magma realizes every idempotent operation by a term. The terms can depend on the table, and evaluating $XX$ permits different representatives of $X$ in the two positions. The problem here is to give fixed formulas on the power magma itself.
+
+\begin{center}
+\small
+\begin{tabular}{@{}llccl@{}}
+\toprule
+Relation & Formula & Quantifiers & Rank & Failure bound\\
+\midrule
+Inclusion & \eqref{inc} & 4 & 3 & $e^{-\Omega(n)}$\\
+Inclusion & \eqref{two} & 2 & 2 & $o(1)$\\
+Singletons & \eqref{eq:test} & 2 & 2 & $e^{-\Omega(n)}$\\
+Singletons & \eqref{eq:one}, $d=3$ & 1 & 1 & $o(1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All formulas use only multiplication and equality, without parameters. Failure means error on at least one input. The two copies of $\Top$ in \eqref{inc} contribute two quantifiers at the same depth. One quantifier is optimal for points (Theorem~\ref{threshold}). Can one quantifier also define inclusion? Can one quantifier recognize points with the guarantees of Section~4?
+\newpage
+\heading{2\quad Inclusion and reconstruction}
+Set products are monotone in both variables. This suggests comparing which right factors allow two inputs to cover the universe. The first formula identifies the universe using multiplication alone. The second compares the coverage tests.
+\begin{align}
+ \Top(Z)&\equiv\forall U\,\big((ZU)^2=Z\ \land\ (UZ)^2=Z\big), \label{top}\\
+ \Inc(A,B)&\equiv\forall X\forall Y\,
+   \big(\Top((AX)Y)\ \Rightarrow\ \Top((BX)Y)\big). \label{inc}
+\end{align}
+\begin{theorem}\label{main}
+With probability $1-e^{-\Omega(n)}$ the following hold simultaneously.
+\begin{enumerate}\setlength\itemsep{1pt}
+\item $\Top$ singles out $S$, and $\Inc(A,B)$ holds exactly when $A\subseteq B$ for all nonempty $A,B\subseteq S$. The formula has quantifier rank three.
+\item For every magma $T$, each isomorphism $f:\Pow(S)\to\Pow(T)$ has the form $f(A)=g[A]$ for a unique isomorphism $g:S\to T$.
+\end{enumerate}
+\end{theorem}
+\noindent\textbf{Reduction to $n$ separations.}
+Once $\Top$ defines $S$, monotonicity gives the forward test for any $A\subseteq B$. For the converse it suffices to exhibit for each $a$ two nonempty sets $X,Y$ with
+\begin{equation}
+ \boxed{\quad(aX)Y=S,\qquad ((S\setminus\{a\})X)Y\ne S.\quad} \label{sep}
+\end{equation}
+Indeed, by monotonicity $(AX)Y=S$ then holds exactly for those $A$ containing $a$. For $A\nsubseteq B$, choose any $a\in A\setminus B$. Conversely \eqref{sep} is necessary by testing $\{a\}$ against its complement when $n\ge2$.
+
+\medskip
+\noindent\textbf{Example.}
+On $\{0,1,2\}$ take the rows $(0,0,1)$, $(2,1,1)$ and $(2,0,2)$ in order. Every pair squares to $S$, and every row and column has two distinct values, so $\Top$ singles out $S$. Put $X_0=\{0,2\}$, $X_1=\{0,1\}$ and $X_2=\{1,2\}$. Direct multiplication gives
+\[
+ (aX_a)X_a=S,\qquad ((S\setminus\{a\})X_a)X_a=S\setminus\{a\}.
+\]
+Here the two factors happen to coincide. The probabilistic proof chooses them separately.
+
+\heading{2.1\quad Probability estimates}
+Here $e^{-\Omega(n)}$ denotes a bound $e^{-cn}$ for some constant $c>0$ and all sufficiently large $n$. For binomial $N$ of mean $\mu$, $\E e^{tN}\le\exp(\mu(e^t-1))$. For a function $H$ of $q$ independent inputs changing by at most one when any single input changes, bounded differences gives
+\begin{equation}\label{eq:bd}
+ \Pr(H\le\E H-t)\le\exp(-2t^2/q)\qquad(t>0).
+\end{equation}
+Finally, if the exposed entries determine $D$ and $D\times D$ is unexposed, a union bound over missing values gives
+\begin{equation}\label{eq:cover}
+ \Pr(D^2\ne S\mid\text{exposure})\le n(1-1/n)^{|D|^2}\le n e^{-|D|^2/n}.
+\end{equation}
+
+\heading{2.2\quad Identifying the full set}
+Fix $u\in S$. The set $C=(S\{u\})\setminus\{u\}$ has size at least $n/3$ except with probability at most $2^n(1/3+2/n)^n$, by covering the column image by a set of size $\lceil n/3\rceil+1$. Given the column, $C\times C$ uses fresh cells. For $|C|\ge n/3$ the chance that $C^2\ne S$ is at most $ne^{-n/9}$. Repeat for rows and take a union bound. Thus with the claimed probability $(S\{u\})^2=(\{u\}S)^2=S$ for every $u$. Monotonicity gives $\Top(S)$ and $(ZS)^2=S$ for every nonempty $Z$. Testing $U=S$ in \eqref{top} proves uniqueness.
+
+
+\newpage
+\heading{2.3\quad Constructing the separating sets}
+For each $a$, the first factor $X$ reserves a value $z$ for row $a$ alone. The second factor $Y$ reserves an output $t$ for row $z$ alone. The remaining entries must still supply every output other than $t$. We use disjoint blocks of columns to keep the second block fresh after choosing the first factor.
+
+
+Split the columns into fixed blocks $L,R$ of sizes $\lfloor n/2\rfloor,\lceil n/2\rceil$. A column $x$ \emph{isolates} $a$ if $bx\ne ax$ for all $b\ne a$. The probability is $q=(1-1/n)^{n-1}\ge e^{-1}$. By independence and a union bound, every point has an isolating column in each block except with probability at most $2n(1-q)^{\lfloor n/2\rfloor}$. In $L$ we additionally ask that the isolated value lie in $R$. This replaces $q$ for that block by $q|R|/n\ge 1/(2e)$, preserving the exponential bound. In estimating coverage we never condition on the existence of an isolating column in $R$. We combine the events at the end by a union bound.
+
+\medskip
+\noindent\textbf{First block.}
+For every $a,z\in S$ put
+\[
+ X_{a,z}=\{x\in L: bx\ne z\text{ for all }b\ne a\},\qquad W_{a,z}=aX_{a,z}.
+\]
+Auxiliary candidate sets may be empty. For each $v\in S$ a given column qualifies and has $ax=v$ with probability $q/n$. Hence
+\[
+ \E |W_{a,z}|=n\,[1-(1-q/n)^{|L|}]\ \ge\ n/20
+\]
+for all large $n$. Changing one column changes this count by at most one. Inequality \eqref{eq:bd} bounds the probability of a drop of $n/40$ by $\exp(-2(n/40)^2/|L|)$. A union bound over $n^2$ choices gives $|W_{a,z}|\ge n/40$ simultaneously except with exponentially small probability.
+
+Expose $L$ only. For each $a$ choose the first column $x_0\in L$ isolating $a$ with $ax_0\in R$ and put $z=ax_0$, $X=X_{a,z}$ and $W=aX$. On the good first-block event,
+\begin{equation}
+ x_0\in X,\qquad z\in W\cap R,\qquad z\notin(S\setminus\{a\})X,\qquad |W|\ge n/40. \label{pivot}
+\end{equation}
+
+\noindent\textbf{Second block.}
+Conditional on this first block, for every possible $t\in S$ put
+\[
+ Y_{z,t}=\{y\in R:uy\ne t\text{ for all }u\ne z\}.
+\]
+For $w\ne t$, a fresh column $y\in R$ belongs to $Y_{z,t}$ and has $uy=w$ for some $u\in W\setminus\{z\}$ with probability
+\[
+ q\left[1-\left(1-\frac1{n-1}\right)^{|W|-1}\right]\ \ge\ c_0>0
+\]
+for all large $n$. Indeed, given eligibility, the entries outside row $z$ are independent uniform draws from $S\setminus\{t\}$. Thus except with conditional probability at most $n^3(1-c_0)^{|R|}$,
+\[
+ W Y_{z,t}\supseteq S\setminus\{t\}
+ \quad\text{for every }a\text{ and every }t .
+\]
+Now take a column $y_0\in R$ isolating $z$ and set $t=zy_0$ and $Y=Y_{z,t}$. This choice is valid because coverage was proved simultaneously for all $t$. We have $y_0\in Y$ and $t\in WY$. By \eqref{pivot}, every row in $(S\setminus\{a\})X$ avoids $t$ on $Y$. This proves \eqref{sep} and Theorem~\ref{main}(1).
+
+\medskip
+\noindent\textbf{An extra property of the same witnesses.}
+Since $z\in R$ and $X\subseteq L$, we have $z\notin X$. Also $|X|\ge|W|$. Applying the second-block estimate again with $X$ in place of $W$ gives $X Y_{z,t}\supseteq S\setminus\{t\}$ simultaneously for all $a,t$ with the same error bound. No row of $X$ gives $t$ on $Y$, so
+\begin{equation}
+ XY=S\setminus\{t\}.\label{extra}
+\end{equation}
+This additional conclusion is used only for the two-quantifier variant below.
+\newpage
+\heading{3\quad Transfer to an arbitrary target}
+Definability on a random source alone does not identify the interpreted order on an arbitrary target. We use a count of square roots to bridge this gap.
+
+Let $D$ be a uniform subset of $S$, including the empty set as a possibility, independent of the table. Taking $D^2=\varnothing$ for $D=\varnothing$, we have
+\[
+ \Pr(D^2\ne S)\le\Pr(|D|<n/3)+ne^{-n/9}=e^{-\Omega(n)}.
+\]
+The first term is a binomial tail. For the second, condition on $D$ and use the $|D|^2$ independent cells. By Markov's inequality the fraction of bad subsets is below $1/4$ except with exponentially small probability over the table. Thus more than $\tfrac34\,2^n$ nonempty subsets have square $S$.
+
+Fix a source with this property and Theorem~\ref{main}(1). Let $f:\Pow(S)\to\Pow(T)$ be an isomorphism. Finiteness of $\Pow(T)$ implies finiteness of $T$, and $2^{|T|}=2^n$ gives $|T|=n$. Write $V=f(S)$. Since $S$ has a square root, so does $V$, giving $V\subseteq T^2$. If $uv\in T^2\setminus V$, no nonempty subset containing both $u$ and $v$ can square to $V$. There are $2^{n-2}$ such subsets if $u\ne v$ and $2^{n-1}$ if $u=v$. This contradicts the count transported by $f$. Thus $V=T^2$.
+
+In $\Pow(T)$ the unique solution to $\Top$ is therefore $T^2$. Every set product is contained in $T^2$, so for $A\subseteq B$ the equality $(AX)Y=T^2$ forces $(BX)Y=T^2$. Consequently $\Inc$ on the target contains actual inclusion. Actual inclusion has $3^n-2^n$ ordered pairs. Each label lies outside $B$, in $B\setminus A$ or in $A$, and we exclude the $2^n$ choices with $A=\varnothing$. By transport from $S$, $\Inc$ has the same count. The relations coincide.
+
+The order isomorphism $f$ sends minimal elements to minimal elements. Define $g$ by $f(\{a\})=\{g(a)\}$. Then $g$ is a bijection preserving multiplication. Since $\{a\}\subseteq A$ exactly when $\{g(a)\}\subseteq f(A)$, we obtain $f(A)=g[A]$ and uniqueness.\hfill$\square$
+
+\heading{3.1\quad Interpreting points and sets}
+Consider monadic second-order logic (MSO) on $S$, with individual variables and variables for arbitrary subsets, and ordinary first-order logic (FO) on $\Pow(S)$. There are effective translations in both directions. The MSO-to-FO translation works simultaneously for all sentences on the event of Theorem~\ref{main}(1). The reverse translation works on all magmas.
+
+In the power magma represent points by minimal elements, using
+\[
+ \At(P)\equiv\forall B\,\big(\Inc(B,P)\Rightarrow B=P\big).
+\]
+First expand each set equality $A=B$ as $\forall p\,(p\in A\leftrightarrow p\in B)$. Restrict individual quantifiers to points. Since $\{a\}\{b\}=\{ab\}$, replacing individual variables by their singleton representatives turns any term $t$ into a term $t^*$ for its singleton. Now split each set quantifier into empty and nonempty cases. Translate $t\in A$ as $\exists Z\,(Z\ne Z)$ in the empty case for $A$ and as $\Inc(t^*,A)$ in the nonempty case. Combine the cases by disjunction for existence and conjunction for universality.
+
+In the reverse direction restrict set variables to nonempty sets. Define membership $M_D(x)$ recursively, starting with ordinary membership at variables and using fresh variables $u,v$ in
+\[
+ M_{UV}(x)\equiv\exists u\exists v\,(M_U(u)\land M_V(v)\land uv=x).
+\]
+Translate term equality extensionally. Induction on formulas proves both claims. Thus the probabilities of an MSO sentence and its FO translation differ by at most $e^{-\Omega(n)}$ in this model. This concerns truth of sentences, with no running-time bound.
+
+
+\newpage
+\heading{4\quad Recognizing points without false positives}
+The order already defines the points. We now ask how cheaply we can identify them directly. The following test singles out an exceptional input among all competing subsets.
+\begin{equation}\label{eq:test}
+\boxed{\displaystyle
+\ph(A)\;\equiv\;\exists X\,\big[ (AX)^2\ne X^2\ \land \forall B\,\big(B\ne A\ \Rightarrow\ (BX)^2=X^2\big)\big].}
+\end{equation}
+Both quantifiers range over nonempty subsets. The equation uses $X^2$ as its own reference value, so the universe $S$ need not be named.
+\begin{lemma}\label{lem:sound}
+In every magma of size at least three, each solution of \eqref{eq:test} is a singleton.
+\end{lemma}
+\begin{proof}
+Suppose $|A|\ge2$ and $X$ witnesses \eqref{eq:test}. Taking $B=\{a\}$ for $a\in A$ gives $X^2\subseteq(AX)^2$. Conversely, each element of $(AX)^2$ has the form $(ax)(a'x')$ with $a,a'\in A$ and $x,x'\in X$. If $|A|\ge3$, take $B=\{a,a'\}$. If $|A|=2$, take $B=A\cup\{d\}$ for $d\notin A$. Either way $B\ne A$ and the element lies in $(BX)^2=X^2$. Thus $(AX)^2=X^2$, a contradiction.
+\end{proof}
+The size hypothesis matters. On $\{0,1\}$ with rows $(0,0)$ and $(1,0)$, the witness $X=\{0\}$ makes \eqref{eq:test} hold at the entire set.
+
+\heading{4.1\quad A common witness for all competing inputs}
+We show that with probability $1-e^{-\Omega(n)}$ every singleton satisfies \eqref{eq:test}.
+Fix $a\in S$ and write $bX=\{b\}X$. It suffices to find one $X$ for which
+\begin{equation}\label{eq:target}
+ X^2=S,\qquad (aX)^2\ne S,\qquad (bX)^2=S\quad\text{for every }b\ne a.
+\end{equation}
+Indeed, each nonempty $B\ne\{a\}$ contains some $b\ne a$, so $(BX)^2\supseteq(bX)^2$. We construct $X$ by keeping one value out of $(aX)^2$ while leaving enough independent entries to cover $S$ in all the other squares.
+\heading{4.2\quad Keeping one value out}
+Fix $z\in S$ and a set $P$ of $\lfloor n/4\rfloor$ labels. Expose $P\times P$. Delete from $P$ both endpoints of each cell $(u,v)$ with $uv=z$, obtaining $W$. The number $N$ of such cells is binomial of mean at most $n/16$. Taking $t=\log(4/3)$ in the binomial bound of Section~2.1 yields $\Pr(N\ge n/12)\le \exp(n/48-tn/12)=e^{-\Omega(n)}$. Otherwise $|W|\ge n/12-1$ and $z\notin W^2$.
+
+Expose row $a$ outside $P$ and set $X=\{x\notin P:ax\in W\}$. Conditional on the first exposure, $|X|$ is binomial of mean $(n-|P|)|W|/n\ge n/16-1$. By \eqref{eq:bd}, except with probability $e^{-\Omega(n)}$, $|X|\ge n/32$. Now $aX\subseteq W$, so $(aX)^2$ misses $z$.
+
+\heading{4.3\quad Covering all values}
+Condition on these two exposures with $|X|\ge n/32$. Apply \eqref{eq:cover} to $D=X\setminus\{a\}$ to obtain $X^2=S$ except with probability $e^{-\Omega(n)}$. Separately, without conditioning on that equality, fix $b\ne a$ and expose row $b$ on $X$. These cells are fresh. For $Y=bX\setminus(P\cup\{a,b\})$ the mean size given the first two exposures is at least
+\[
+ (3n/4-2)\big[1-(1-1/n)^{|X|}\big]\ge n/50
+\]
+for large $n$. By \eqref{eq:bd}, $|Y|\ge n/100$ except with probability $e^{-\Omega(n)}$. No row indexed by $Y$ has been exposed. Hence \eqref{eq:cover} gives $Y^2=S$, and thus $(bX)^2=S$, with the same error order. A union bound over at most $n^2$ choices of $a,b$ proves the claim.
+
+
+\newpage
+\heading{5\quad Shorter formulas for inclusion and points}
+A proper set whose square is $S$ can supply a reference value for both inclusion and point recognition. Define
+\begin{equation}\label{eq:g}
+ G(X)\equiv X\ne X^2\ \land\ (X^2)^2=X^2\ \land\ (X^2)X=X^2.
+\end{equation}
+We record three events holding simultaneously with probability $1-o(1)$.
+\begin{enumerate}
+\item No set of size at least two squares to a singleton. For a fixed pair its four products agree with probability $n^{-3}$. Take a union bound over pairs.
+\item There is no proper closed set $Y$ ($Y^2\subseteq Y$) of size at least two. A union bound for size $j$ is
+\[
+ \binom nj(j/n)^{j^2}\le [e(j/n)^{j-1}]^j .
+\]
+For $2\le j\le\sqrt n$ sum the geometric bound $(e/\sqrt n)^j$. For $\sqrt n<j\le n/2$ use $(e\,2^{1-\sqrt n})^j$. For $j=n-r>n/2$, $r\ge1$, use $n^r e^{-nr/4}$ from the original binomial expression. All three sums tend to zero.
+\item There are no distinct $x,t$ with $xx=t$, $tt=t$ and $tx=t$. These prescribe three separate cells, so the union bound is at most $n(n-1)/n^3$.
+\end{enumerate}
+If $G(X)$ holds then $X^2$ is closed. If $X^2=\{t\}$, the first event gives $X=\{x\}$ and \eqref{eq:g} forces the excluded third configuration. Hence $X^2=S$. The converse for proper $X$ follows from $S\supseteq SX\supseteq XX=S$. Finally $(S\setminus\{0\})^2=S$ except with probability at most $n e^{-(n-1)^2/n}$, giving the required example and $S^2=S$.
+
+\heading{5.1\quad Inclusion with two quantifiers}
+When $G$ selects precisely these sets, $A\subseteq B$ implies
+\begin{equation}
+ \forall X\forall Y\,\big((G(XY)\land (AX)Y=(XY)^2)\Rightarrow(BX)Y=(XY)^2\big).\label{two}
+\end{equation}
+Every $S\setminus\{t\}$ squares to $S$ except on an event of probability at most $n^2 e^{-(n-1)^2/n}$, by a union bound over $t$ and a missing output. Thus when $a\in A\setminus B$, the witnesses in \eqref{sep} and \eqref{extra} give $G(XY)$ and $(AX)Y=S=(XY)^2\ne(BX)Y$. This proves that \eqref{two} defines inclusion simultaneously on all pairs with probability $1-o(1)$. We claim no optimality for this quantifier count.
+
+\heading{5.2\quad Singletons with one quantifier}
+Fix an integer $d\ge1$. Define terms $U_0=A$, $U_{i+1}=U_i^2$, $V_0(X)=X$ and $V_{i+1}(X)=U_i V_i(X)$ for $0\le i<d$. Put $F_A(X)=V_d(X)$. Consider
+\begin{equation}\label{eq:one}
+ \psi_d(A)\equiv\forall X\,\big[G(X)\Rightarrow
+     \big(F_A(X)\ne X\ \land\ F_A(X^2)\ne X^2\big)\big].
+\end{equation}
+\begin{theorem}\label{threshold}
+For fixed $d\ge1$, the probability that $\psi_d$ defines exactly the singletons tends to one if and only if $d\ge3$. No quantifier-free formula defines the singletons with probability tending to one.
+\end{theorem}
+
+\noindent\textbf{Quantifier lower bound.}
+With probability tending to $1-e^{-1}$, some $aa=a$, by independence of the diagonal. Also $S^2=S$ with high probability. On their intersection every unary term returns the input at both idempotents $\{a\}$ and $S$. Hence every quantifier-free formula agrees on them.
+
+\newpage
+\heading{6\quad The three-step threshold for $\psi_d$}
+Starting at $S$, iterate $F_A$. The sequence is decreasing by monotonicity, hence stabilizes at its greatest nonempty fixed set $K_A$. Every fixed set lies in $K_A$ by induction. On the event in Section~5,
+\begin{equation}\label{eq:k}
+ \Pow(S)\models\psi_d(A)\quad\Longleftrightarrow\quad K_A^2\ne S.
+\end{equation}
+Indeed, either forbidden equality in \eqref{eq:one} gives a fixed set squaring to $S$ since $S^2=S$. Conversely if $K_A^2=S$ and $K_A\ne S$, use $X=K_A$. If $K_A=S$, any $X$ satisfying $G$ gives $F_A(X^2)=X^2$. This second test handles the full fixed set.
+
+\medskip
+\noindent\textbf{Why three steps?}
+For a singleton, $K_A$ consists of the points on cycles of a composition of $d$ row maps. With distinct rows, its tail near $k=\sqrt{n\log n}$ is about $\exp(-dk^2/(2n))$. Across $n$ starting points the union bound changes scale at $k^2\approx(2/d)n\log n$. Covering $n$ labels by random draws takes about $n\log n$ draws, and $K_A^2$ uses $|K_A|^2$ cells. The scales meet at $d=2$. This heuristic guides the estimates below. The starting points need not be independent.
+\heading{6.1\quad A uniform bound for pairs}
+For every sequence $P_0,\ldots,P_{d-1}$ of two-element subsets, consider the composition $H$ of the maps $X\mapsto P_i X$ in that order. Repetitions and overlaps are allowed. Write $K$ for its greatest fixed set. We claim that $|K|\ge\delta n$ simultaneously for all sequences with high probability, for some constant $\delta>0$.
+
+Form a directed graph on $S\times\mathbb Z/d\mathbb Z$ with edges
+\[
+ (u,i)\longrightarrow(pu,i+1)\qquad(p\in P_i).
+\]
+Let $C$ be the vertices reachable from directed cycles, including the cycles. It is forward closed. Its layer zero is $K$. A vertex there belongs to $H^j(S)$ exactly when it ends a walk of length $jd$. Arbitrarily long such walks exist precisely for vertices reachable from cycles, by finiteness and by tracing a walk backwards around the cycle.
+
+Every vertex in $C$ has a predecessor in $C$. Trace predecessors to layer zero. Since the out-degree is at most two, layer $i$ has at most $2^i|K|$ vertices. Thus $|C|\le(2^d-1)|K|$. The induced graph outside $C$ is acyclic. Starting from $C$, add one remaining sink at a time, preserving forward closure. The number of distinct underlying labels increases by at most one per step and ends at $n$.
+
+Fix $\varepsilon=1/(8ed)$ and $k=\lfloor\varepsilon n\rfloor$. If $|C|\le k$, the preceding construction yields a forward-closed set with exactly $k$ underlying labels $D$. For each $u\in D$, at least one layer $i$ must satisfy $pu\in D$ for both $p\in P_i$. For fixed $D$ and fixed pairs this costs at most $d(k/n)^2$ per label. Distinct labels use independent columns. Thus the probability that such a set exists for any sequence is at most
+\[
+ n^{2d}\binom nk\big[d(k/n)^2\big]^k
+ \le n^{2d}(edk/n)^k=o(1).
+\]
+Consequently $|K|\ge\delta n$ for all sequences, for example with $\delta=\varepsilon/2^{d+1}$.
+
+For each fixed sequence expose just the rows in $R=\bigcup_i P_i$. They determine $K$. On $|K|\ge\delta n$, the unexposed square of $K\setminus R$ misses some value with conditional probability at most $n\exp[-(\delta n-2d)^2/n]$ for large $n$. A union bound over at most $n^{2d}$ sequences gives $K^2=S$ simultaneously. This exposure is for a fixed sequence, before any adaptive choice of pairs.
+
+By Section~5, if $|A|\ge2$ each $U_i$ contains a pair. Choose $P_i\subseteq U_i$. Monotonicity gives $H^j(S)\subseteq F_A^j(S)$ for every $j$, so $K\subseteq K_A$. Thus $K_A^2=S$ for every nonsingleton with high probability.
+
+\newpage
+\heading{6.2\quad Singletons and the cyclic set}
+For $A=\{a\}$ put $a_0=a$, $a_{i+1}=a_i a_i$, $f_i(u)=a_i u$. The stable image $K_A$ consists of the points on cycles of $h=f_{d-1}\circ\cdots\circ f_0$. Expose just the diagonal at $a_0,\ldots,a_{d-2}$ in order, skipping repeats. The remaining cells are independent uniform given this history.
+
+\medskip
+\noindent\textbf{Distinct rows.}
+For any fixed history with $a_0,\dots,a_{d-1}$ distinct and $1\le k\le n$, writing $(n)_k=n(n-1)\cdots(n-k+1)$, we have
+\begin{equation}\label{eq:exact}
+ \Pr(|K_{\{a\}}|\ge k\mid\text{history})
+ = \left(\frac{(n)_k}{n^k}\right)^d.
+\end{equation}
+Compare Hansen and Jaworski [2, Theorem~1] for exchangeable in-degrees. We give a direct count conditional on the prescribed cells. Count the $k$-sets $D$ with $h[D]=D$. On each of the first $d-1$ rows the current image must retain size $k$. This costs $(n)_k/n^k$ even if the prescribed input belongs to it, since then the probability is $(n-1)_{k-1}/n^{k-1}$. The fresh last row must map back bijectively to $D$, at cost $k!/n^k$. Multiplying by $\binom nk$ gives the right side of \eqref{eq:exact} as the expected count.
+
+The last row makes the law of $h$ invariant under postcomposition by permutations. Given its cyclic set $C$, the restriction to $C$ is a uniform permutation. Indeed, postcomposition by a permutation supported on $C$ preserves the cyclic set, since all outside points still enter it, and acts transitively on the restrictions. Every counted set lies in $C$. For $|C|=j\ge k$, each of its $\binom jk$ candidates is invariant with probability $1/\binom jk$. Thus the conditional mean is $\mathbf1_{\{j\ge k\}}$, proving \eqref{eq:exact}.
+
+Take $m=\lceil\sqrt{0.9\,n\log n}\rceil$. For $d\ge3$, summing the bound for distinct histories over starts gives $n\exp[-d m(m-1)/(2n)]=n^{1-0.45d+o(1)}=o(1)$ for reaching $m$.
+
+\heading{6.3\quad Repeated rows}
+For each start the repeat probability is at most $\binom d2/n$, by revealing the diagonal until the first repeat. It suffices to bound $\Pr(|K_A|\ge m\mid\text{history})$ by $o(1)$ uniformly.
+
+Condition on a history. Start a walk at $(u,0)$, taking $(v,i)$ to $(f_i(v),i+1)$ with phases modulo $d$. Stop at the first repeated state (label and phase). Query the table lazily and let $Q$ count newly exposed cells up to and including the stopping step. A prescribed or previously queried cell is reused, even across phases. For $q\ge1$,
+\begin{equation}\label{eq:tail}
+ \Pr(Q\ge q)\le \exp\left[-\frac{(q-1)^2/d-(q-1)}{2n}\right].
+\end{equation}
+Stop the weight process at repetition or after $q-1$ fresh queries, whichever comes first. This takes at most $dn$ steps. Before a fresh query with destination phase $i$, let $c_i$ count earlier fresh destinations in that phase. On survival these are distinct. Survival has probability at most $1-c_i/n$. Start at weight one. On survival multiply by $e^{c_i/n}$ for a fresh cell or by one for a reused cell. Give every path weight zero upon repetition. The conditional expected weight cannot increase since $(1-c_i/n)e^{c_i/n}\le1$. After $q-1$ successful queries the weight is
+\[
+ \exp\left(\frac1n\sum_i\binom{c_i}{2}\right)
+ \ge\exp\left(\frac{(q-1)^2/d-(q-1)}{2n}\right),
+\]
+where $c_i$ now denotes the final counts. On $Q\ge q$ these $q-1$ queries survive. Markov gives \eqref{eq:tail}, hence $\E Q=O_d(\sqrt n)$ by summing the Gaussian tail.
+
+\newpage
+\noindent\textbf{Returning to the starting point.}
+If $u$ is cyclic for the composition, the walk returns to $(u,0)$ at its first repetition. Unless $u$ is one of at most $d$ prescribed outputs, this requires some fresh query to output $u$, even if the final step itself uses a previously revealed value. Each fresh query hits $u$ with probability $1/n$ given its past. Its occurrence is known before its answer. The hit probability is at most $\sum_{j\ge1}\Pr(Q\ge j)/n=\E Q/n$.
+
+Summing over $u$ yields $\E |K_A|\le d+O_d(\sqrt n)$ uniformly over histories. By Markov's inequality the conditional probability of $|K_A|\ge m$ is $O_d(1/\sqrt{\log n})$. Multiplying by the repeat probability and summing over $n$ starts gives $o(1)$, as required.
+
+\heading{6.4\quad Why a small cyclic set misses a value}
+Fix $a$ and reveal its history and its at most $d$ rows. These determine $K_A$. On $|K_A|<m$, at most $dm$ cells of $K_A\times K_A$ have been exposed. At least $n-dm$ output labels remain to be covered by at most $m^2$ independent uniform draws.
+
+Let $N$ be independent Poisson of mean $\lambda=0.95\,n\log n$. Eventually $\Pr(N\ge m^2)\ge1/2$, by the mean and variance of $N$. The probability of covering those labels in $m^2$ draws is at most twice that of covering them in $N$ draws, by monotonicity. In the latter experiment the label counts are independent Poisson of mean $\lambda/n$ (the joint generating function factors as $\prod_j\exp[(\lambda/n)(t_j-1)]$). The resulting bound is
+\[
+ 2(1-e^{-\lambda/n})^{n-dm}
+ \le 2\exp[-(n-dm)n^{-0.95}]=o(1/n).
+\]
+This bound conditions only on one start. A union bound over $a$ gives $K_A^2\ne S$ for all singletons with high probability, proving sufficiency by \eqref{eq:k} and Section~6.1.
+
+\heading{6.5\quad Why one and two steps can miss a point}
+Let $d=1$ or $2$. We construct linearly many trials on disjoint rows. A cyclic set large enough to cover every value on squaring occurs in at least one trial with probability bounded away from zero.
+
+For $d=1$ use all $n$ starting labels without prior exposure. For $d=2$ split $S$ into halves $L,R$ of sizes $\lfloor n/2\rfloor,\lceil n/2\rceil$. Expose $aa$ for each $a\in L$. For each distinct $b\in R$ attained, keep the first $a$ with $aa=b$. The number $M$ of retained pairs has mean
+\[
+ |R|\big(1-(1-1/n)^{|L|}\big)\sim \tfrac12(1-e^{-1/2})n.
+\]
+It exceeds $n/10$ with high probability by bounded differences, since changing one draw changes $M$ by at most one. For $d=1$ put $M=n$. Condition on this initial exposure with $M\ge n/10$. The retained trials have independent cyclic sets. Their rows are disjoint, and in each trial the final row is unexposed.
+
+Put $t=\lceil\sqrt{n(\log n+\log 4)}\rceil$. In every trial, the probability of cyclic set size at least $t$ is
+\[
+ p=\left(\frac{(n)_t}{n^t}\right)^d
+   =\exp\!\left[-\frac{dt(t-1)}{2n}+O_d(t^3/n^2)\right]
+   \sim (4n)^{-d/2}.
+\]
+Fix one trial and expose only its rows in addition to the initial exposure. If its cyclic set $K$ has size $j\ge t$, at least $j^2-(d+1)j$ cells of $K\times K$ are still fresh, allowing for the initial diagonal entries. Therefore
+\[
+ \Pr(K^2\ne S\mid\text{these exposures})
+ \le n\exp[-(t^2-(d+1)t)/n]=1/4+o(1).
+\]
+
+
+\newpage
+\noindent\textbf{Completing the second-moment argument.}
+Let $Z$ count trials with both $|K|\ge t$ and $K^2=S$. Conditional on the initial exposure alone, $\E Z\ge Mp/2$ for large $n$. The square-coverage events may depend on each other. Discarding the coverage requirement for the second moment and using independence of the size events gives $\E Z^2\le Mp+(Mp)^2$. Thus
+\[
+ \Pr(Z>0)\ge\frac{(\E Z)^2}{\E Z^2}
+ \ge\frac{Mp}{4(1+Mp)}.
+\]
+For both values of $d$, $Mp$ is bounded below by a positive constant. Removing the initial conditioning and discarding the $o(1)$ probability that Section~5 fails still leaves positive probability bounded away from zero. By \eqref{eq:k} some singleton is then rejected. This completes Theorem~\ref{threshold}.\hfill$\square$
+
+\heading{Consequences and limits}
+\textbf{Rigidity.}
+For a permutation $\sigma$ moving $k\ge2$ points, the simultaneous action on table cells moves $n^2-(n-k)^2\ge kn$ cells. On an orbit of length $\ell\ge2$, the first value determines the remaining $\ell-1$ values if $\sigma$ is an automorphism. The probability is at most $n^{-(\ell-1)}\le n^{-\ell/2}$. The orbits are disjoint, so the probability of a nonidentity automorphism is at most
+\[
+ \sum_{k=2}^n n^k n^{-kn/2}=\exp[-\Omega(n\log n)].
+\]
+By Theorem~\ref{main}(2), the power magma also has trivial automorphism group except with probability $e^{-\Omega(n)}$.
+
+\medskip
+\noindent\textbf{The cost of shorter formulas.}
+In a left-zero magma $xy=x$, every nonempty $X$ satisfies $X^2=X$. Then $G$ always fails and $\psi_d$ accepts every input. In contrast, \eqref{eq:test} rejects all nonsingletons on every magma of size at least three. The threshold $d=3$ concerns the recursion in \eqref{eq:one} alone. No lower bound on term depth for other formulas follows.
+
+\medskip
+\noindent\textbf{Reproducibility.}
+The accompanying \texttt{checks-v1.1.md} describes finite checks for all four formulas and for the conditional tail \eqref{eq:exact}. All proofs are independent of these computations.
+\heading{References and provenance}
+{\small
+\noindent[1] C.~Bergman and \'A.~Szendrei. \emph{Random models of idempotent linear Maltsev conditions. I. Idemprimality}. \href{https://arxiv.org/abs/1901.06316}{arXiv:1901.06316} (2019).\par
+\noindent[2] J.~C.~Hansen and J.~Jaworski. \emph{A new random mapping model}. \href{https://arxiv.org/abs/math/0603529}{arXiv:math/0603529} (2006), Theorem~1.\par
+\noindent[3] L.~Li, S.~Tringali and C.~Wang. \emph{On the isomorphism problem for finite power semigroups}. \href{https://arxiv.org/abs/2612.29842v1}{\mbox{arXiv:2612.29842v1}} (2026).\par
+\noindent[4] S.~Liu and S.~Tringali. \emph{On inverse semigroups and their power semigroups}. \href{https://arxiv.org/abs/2610.29525}{\mbox{arXiv:2610.29525v2}} (2026), Problem~1.2, Theorem~3.5 and Corollary~3.6.\par
+\noindent[5] M.~\v{S}pan\v{e}l. \emph{To recognize one, we must count to two}. \href{https://zenodo.org/records/25613490}{Zenodo 25613490} (2026).\par
+\smallskip
+\noindent\textbf{Draft status.} This working paper grew out of a reader's question about [5]. Gemini suggested row separation. Claude suggested excluding a value from a square. A Codex review proposed \eqref{top} and \eqref{inc}. ChatGPT developed the arguments and prepared the manuscript. Gemini reviewed the main proof and Claude reviewed the presentation and literature. These reviews cover earlier drafts. No claim of priority or formal verification is made.}
+\end{document}

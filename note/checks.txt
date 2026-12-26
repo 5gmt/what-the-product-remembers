@@ -1,0 +1,8 @@
+n tables Top Inc3 Inc2 phi psi1 psi2 psi3
+2 16 2 0 0 0 0 0 0
+3 19683 2550 678 58 240 130 2036 3408
+n, d, completions, cyclic-size histogram: 3 1 27 [(1, 9), (2, 12), (3, 6)]
+n, d, completions, cyclic-size histogram: 3 2 243 [(1, 135), (2, 96), (3, 12)]
+n, d, completions, cyclic-size histogram: 3 3 2187 [(1, 1539), (2, 624), (3, 24)]
+n, d, completions, cyclic-size histogram: 4 2 16384 [(1, 7168), (2, 6912), (3, 2160), (4, 144)]
+n, d, completions, cyclic-size histogram: 4 3 1048576 [(1, 606208), (2, 387072), (3, 54432), (4, 864)]

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>七つの集合を見分ける | 掛け算の表は何を覚えているか</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ec;color:#192c31;font:16px/1.8 system-ui,"Noto Sans CJK JP",sans-serif}
+main{width:min(1010px,93%);margin:2rem auto 4rem}header{border-top:4px solid #192c31;padding-top:.7rem}h1,h2{line-height:1.35;font-family:"Noto Serif CJK JP","Yu Mincho",serif}
+h1{font-size:clamp(1.6rem,4vw,2.6rem);margin:.8rem 0}h2{font-size:1.3rem;margin:0 0 .7rem}
+p{margin:.5rem 0 1rem}header p{max-width:48em}.label{font-size:.75rem;letter-spacing:.12em;color:#116353;font-weight:700}
+.tabs,.tools{display:flex;gap:.45rem;align-items:center;flex-wrap:wrap}
+.tabs{margin:1.6rem 0 .8rem}button,select{cursor:pointer;background:white;color:#17483e;border:1px solid #9eb5a8;border-radius:6px;font:inherit;padding:.34rem .8rem;font-weight:600}
+button:hover{background:#e5f1ed}button[aria-pressed=true]{background:#155c50;border-color:#155c50;color:#fff}
+:focus-visible{outline:3px solid #c76a32;outline-offset:3px}select{padding:.2rem .5rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+section{background:#fffefa;border:1px solid #d7dad2;padding:clamp(.9rem,2.3vw,1.55rem);border-radius:10px}
+table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:center;font:500 1.02rem/1.35 ui-monospace,monospace}
+th,td{border-bottom:1px solid #e4e5de;padding:.48rem 0}th{background:#edf0e9;color:#40514f}th:first-child{border-right:1px solid #d0d6ce}
+td.on{font-weight:bold;color:#105447;background:#d4ece1}td.mid{background:#fbe4c8;color:#713f16;font-weight:700}td.both{background:#d4ece1;box-shadow:inset 0 -3px #cf8240}
+#calc tr.ok td:last-child{background:#d4ece1;color:#184f45}
+#calc tr.selected th{background:#155c50;color:white}#calc th button{background:transparent;border:0;width:100%;padding:.05rem 0;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:.2em}
+#calc th{font-size:.9rem}#calc td{font-size:1rem}#calc td:last-child{font:600 .86rem system-ui}
+.small{font-size:.88rem;line-height:1.7;color:#42575a}
+#trace{padding:.85rem;background:#f6f4ea;font:600 1.1rem/1.7 ui-monospace,monospace;text-align:center;margin:1rem 0 .5rem}
+.tools{margin:.7rem 0}.tools label{white-space:nowrap}.tools button{font-size:.85rem}.bottom{margin-top:1rem}
+#result{margin:.8rem 0 0;font-weight:600}#answers{margin-top:.8rem}#names{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:.45rem}
+#names span{border:1px solid #cbd6cd;padding:.4rem;text-align:center;background:#f6f8f3;font:600 .96rem/1.7 ui-monospace,monospace}footer{margin-top:1rem}
+@media(max-width:740px){.grid{grid-template-columns:1fr}main{margin-top:1rem}body{font-size:15px}td,th{padding:.38rem 0}}
+</style>
+<main>
+<header><div class="label">掛け算の表は何を覚えているか　／　草稿 1.1　§2</div>
+<h1>七つの集合を見分ける</h1>
+<p>三つの点から作った、空でない七つの集合に A〜G と名前を付けました。中身を伏せたまま、右から二回掛けます。どの集合が同じ点を含むでしょうか。</p></header>
+<div class="tabs" role="group" aria-label="例の選択"><button id="good" aria-pressed="true">見分けられる表</button><button id="bad" aria-pressed="false">見分けられない表</button></div>
+<div class="grid">
+<section>
+<h2>1　積の表を読む</h2>
+<p id="intro" class="small"></p>
+<table id="table" aria-label="集合の積"></table>
+<div id="trace" aria-live="polite"></div>
+<p class="small">左端が第一因子、上端が第二因子です。橙が一回目、緑が二回目の積です。同じマスを二度使うと下に橙の線が付きます。</p>
+</section>
+<section>
+<h2>2　全体に届く行を比べる</h2>
+<p id="top" class="small"></p>
+<div class="tools">
+<label>右因子 X <select id="x"></select></label>
+<label>Y <select id="y"></select></label>
+<button id="next">次の例</button>
+</div>
+<table id="calc" aria-label="集合ごとの到達結果"></table>
+<p id="result" aria-live="polite"></p>
+<p class="small">行の文字を押すと、二回の積を表の上で追えます。</p>
+</section>
+</div>
+<section class="bottom">
+<h2>3　表だけから復元する</h2>
+<p id="explanation"></p>
+<p id="decoded"></p>
+<button id="show" aria-expanded="false" aria-controls="answers">元の集合と照合する</button>
+<div id="answers" hidden><div id="names"></div><p id="check"></p></div>
+</section>
+<details class="bottom"><summary>計算方法と、この例の限界</summary>
+<p>式 (1) では、すべての U に対して (ZU)² と (UZ)² がどちらも Z になるものを探します。二乗は同じ集合どうしを掛けることです。この例で該当する文字を全体集合の候補とします。</p>
+<p>式 (2) では、各入力について、二回の積がこの候補に届く右因子の組をすべて記録します。入力 P で成功する組がすべて Q でも成功するとき、P が Q に含まれると判定します。この関係が実際の包含なら、最小の単位となるのは一点だけの集合です。</p>
+<p>このページでは元の集合を使って積の表を生成した後、復元関数には文字だけの表を渡します。最後の照合では、元の集合を参照して全入力対を調べます。二例とも小さな実例です。大きな表での成功確率はこの実験から推定できません。</p>
+</details>
+<footer class="small">ChatGPT が作成した数学の草稿に付属するデモです。すべての計算をブラウザ内で行います。</footer>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const examples=[
+  {labels:"ABCDEFG", sets:[3,4,7,2,5,1,6], t:[[0,0,1],[2,1,1],[2,0,2]], factors:["E","A","G"]},
+  {labels:"ABC", sets:[2,1,3], t:[[0,0],[0,0]], factors:["A","B","C"]}
+];
+function build({labels,sets,t}){
+  const T={};
+  for(const a of labels){
+    T[a]={};
+    for(const b of labels){
+      let out=0;
+      for(let u=0;u<t.length;u++)for(let v=0;v<t.length;v++)
+        if((sets[labels.indexOf(a)]>>u & 1)&&(sets[labels.indexOf(b)]>>v & 1))out|=1<<t[u][v];
+      T[a][b]=labels[sets.indexOf(out)];
+    }
+  }
+  return T;
+}
+// No access to the set labels' original meanings in this function.
+function decode(T){
+  const D=Object.keys(T), square=a=>T[a][a];
+  const top=D.filter(z=>D.every(u=>square(T[z][u])===z&&square(T[u][z])===z));
+  const hits={};
+  for(const a of D){
+    hits[a]=new Set();
+    for(const x of D)for(const y of D)if(top.includes(T[T[a][x]][y]))hits[a].add(x+y);
+  }
+  const inc=(a,b)=>[...hits[a]].every(w=>hits[b].has(w));
+  const points=D.filter(a=>D.every(b=>b===a||!inc(b,a)));
+  return {D,top,hits,inc,points};
+}
+let mode=0, data,T,res,selected='A',idx=0;
+const list=xs=>xs.join('、')||'なし';
+function load(m){
+  mode=m;data=examples[m];T=build(data);res=decode(T);selected='A';idx=0;
+  el('good').setAttribute('aria-pressed',m===0);el('bad').setAttribute('aria-pressed',m===1);
+  el('intro').textContent=m?'二点から作る三つの集合です。点どうしの積をすべて 0 にすると、どのマスも同じになります。':'まず、A と B にそれぞれ E を二回掛けてみます。結果の違いを見てください。';
+  el('top').textContent=m?'式 (1) の候補は B です。この表では、どの入力も必ず B に届きます。候補の中身は最後に確認できます。':'式 (1) が選ぶ全体集合の候補は C です。二回目に C になる行に印を付けます。';
+  for(const id of ['x','y']){
+    el(id).innerHTML=res.D.map(d=>'<option>'+d+'</option>').join('');
+    el(id).value=data.factors[0];
+  }
+  el('answers').hidden=true;el('show').textContent='元の集合と照合する';el('show').setAttribute('aria-expanded','false');
+  el('explanation').textContent='右因子の組を '+res.D.length**2+' 通りすべて試します。ある行で届く組がどれも別の行でも届くなら、前者は後者に含まれると判定します。';
+  el('decoded').textContent=res.points.length?'この判定で、自分以外を一つも含まない行は '+list(res.points)+' です。この三つが一点ずつを表すと予想できます。':'どの行も同じ組で届くため、この判定では一点の行を選べません。さらに A と C を入れ替えても積の表は変わりません。';
+  render();
+}
+function render(){
+  const x=el('x').value,y=el('y').value,mid=T[selected][x],end=T[mid][y],D=res.D;
+  const good=a=>res.hits[a].has(x+y);
+  el('table').innerHTML='<thead><tr><th>×</th>'+D.map(d=>'<th scope="col">'+d+'</th>').join('')+'</tr></thead><tbody>'+D.map(a=>'<tr><th scope="row">'+a+'</th>'+D.map(b=>{
+    const f=a===selected&&b===x,s=a===mid&&b===y;
+    return '<td class="'+(f&&s?'both':f?'mid':s?'on':'')+'">'+T[a][b]+'</td>';
+  }).join('')+'</tr>').join('')+'</tbody>';
+  el('trace').textContent=selected+' × '+x+' = '+mid+'　'+mid+' × '+y+' = '+end;
+  el('calc').innerHTML='<thead><tr><th>入力</th><th>× '+x+'</th><th>次に × '+y+'</th><th>'+res.top[0]+' に届く</th></tr></thead><tbody>'+D.map(a=>'<tr class="'+(a===selected?'selected ':'')+(good(a)?'ok':'')+'"><th scope="row"><button aria-pressed="'+(a===selected)+'">'+a+'</button></th><td>'+T[a][x]+'</td><td>'+T[T[a][x]][y]+'</td><td>'+(good(a)?'はい':'いいえ')+'</td></tr>').join('')+'</tbody>';
+  for(const b of el('calc').querySelectorAll('button'))b.onclick=()=>{selected=b.textContent;render();el('calc').querySelector('[aria-pressed=true]').focus({preventScroll:true});};
+  const win=D.filter(good);
+  const point=res.points.find(p=>D.every(a=>good(a)===res.inc(p,a)));
+  el('result').textContent='届く行　'+list(win)+(point?'。この組で、'+point+' を含む行を選べました。':'。');
+  const mask=a=>data.sets[data.labels.indexOf(a)];
+  const name=a=>'{'+data.t.map((_,i)=>i).filter(i=>mask(a)>>i & 1).join(',')+'}';
+  el('names').innerHTML=D.map(a=>'<span>'+a+' = '+name(a)+'</span>').join('');
+  let n=0;
+  for(const a of D)for(const b of D)if(res.inc(a,b)===((mask(a)&mask(b))===mask(a)))n++;
+  el('check').textContent='包含判定は '+D.length**2+' 組中 '+n+' 組で一致。'+(mode?'A は一点、C は二点です。積の表だけではこの違いを区別できません。':(point?'今の組が探した点は '+name(point)+' の中の一点です。':'「次の例」で一点を見分ける組に戻れます。'));
+}
+el('good').onclick=()=>load(0);el('bad').onclick=()=>load(1);
+el('next').onclick=()=>{idx=(idx+1)%data.factors.length;el('x').value=el('y').value=data.factors[idx];render();};
+el('x').onchange=el('y').onchange=render;
+el('show').onclick=()=>{const a=el('answers');a.hidden=!a.hidden;el('show').setAttribute('aria-expanded',!a.hidden);el('show').textContent=a.hidden?'元の集合と照合する':'答えを隠す';};
+load(0);
+</script>
+</html>
