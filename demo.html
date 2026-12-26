@@ -31,8 +31,8 @@ td.on{font-weight:bold;color:#105447;background:#d4ece1}td.mid{background:#fbe4c
 </style>
 <main>
 <header><div class="label">掛け算の表は何を覚えているか　／　草稿 1.1　§2</div>
-<h1>七つの集合を見分ける</h1>
-<p>三つの点から作った、空でない七つの集合に A〜G と名前を付けました。中身を伏せたまま、右から二回掛けます。どの集合が同じ点を含むでしょうか。</p></header>
+<h1 id="heading">七つの集合を見分ける</h1>
+<p id="lead">三つの点から作った、空でない七つの集合に A〜G と名前を付けました。中身を伏せたまま、右から二回掛けます。どの集合が同じ点を含むでしょうか。</p></header>
 <div class="tabs" role="group" aria-label="例の選択"><button id="good" aria-pressed="true">見分けられる表</button><button id="bad" aria-pressed="false">見分けられない表</button></div>
 <div class="grid">
 <section>
@@ -107,7 +107,9 @@ const list=xs=>xs.join('、')||'なし';
 function load(m){
   mode=m;data=examples[m];T=build(data);res=decode(T);selected='A';idx=0;
   el('good').setAttribute('aria-pressed',m===0);el('bad').setAttribute('aria-pressed',m===1);
-  el('intro').textContent=m?'二点から作る三つの集合です。点どうしの積をすべて 0 にすると、どのマスも同じになります。':'まず、A と B にそれぞれ E を二回掛けてみます。結果の違いを見てください。';
+  el('heading').textContent=m?'三つの集合は見分けられない':'七つの集合を見分ける';
+  el('lead').textContent=m?'二つの点から作った、空でない三つの集合に A〜C と名前を付けました。中身を伏せたまま右から二回掛けても、この表では違いが現れません。':'三つの点から作った、空でない七つの集合に A〜G と名前を付けました。中身を伏せたまま、右から二回掛けます。どの集合が同じ点を含むでしょうか。';
+  el('intro').textContent=m?'点どうしの積をすべて 0 にした表です。どの二つを掛けても同じ結果になります。':'まず、A と B にそれぞれ E を二回掛けてみます。結果の違いを見てください。';
   el('top').textContent=m?'式 (1) の候補は B です。この表では、どの入力も必ず B に届きます。候補の中身は最後に確認できます。':'式 (1) が選ぶ全体集合の候補は C です。二回目に C になる行に印を付けます。';
   for(const id of ['x','y']){
     el(id).innerHTML=res.D.map(d=>'<option>'+d+'</option>').join('');
@@ -136,7 +138,7 @@ function render(){
   el('names').innerHTML=D.map(a=>'<span>'+a+' = '+name(a)+'</span>').join('');
   let n=0;
   for(const a of D)for(const b of D)if(res.inc(a,b)===((mask(a)&mask(b))===mask(a)))n++;
-  el('check').textContent='包含判定は '+D.length**2+' 組中 '+n+' 組で一致。'+(mode?'A は一点、C は二点です。積の表だけではこの違いを区別できません。':(point?'今の組が探した点は '+name(point)+' の中の一点です。':'「次の例」で一点を見分ける組に戻れます。'));
+  el('check').textContent='包含判定は '+D.length**2+' 組中 '+n+' 組で一致。'+(mode?'A は一点、C は二点です。積の表だけではこの違いを区別できません。':(point?'今の組が探した一点は '+name(point)+' です。':'「次の例」で一点を見分ける組に戻れます。'));
 }
 el('good').onclick=()=>load(0);el('bad').onclick=()=>load(1);
 el('next').onclick=()=>{idx=(idx+1)%data.factors.length;el('x').value=el('y').value=data.factors[idx];render();};
