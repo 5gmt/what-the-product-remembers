@@ -1,16 +1,16 @@
 # Finite checks for the integrated draft 1.1
 
-The package contains the PDF, its standalone LaTeX source, the Python checker, this guide and the expected output in `checks.txt`. It uses the numbering of draft 1.1.
+The `note/` directory contains the PDF, its standalone LaTeX source, the Python checker, this guide and the expected output in `checks.txt`. It uses the numbering of draft 1.1.
 
 ## Reproduction
 
-Run the following from the extracted directory. The checker uses Python 3.10 or later and the standard library. Leave assertions enabled. All tables are labelled and all computations are deterministic.
+Run the following from the `note/` directory (or run `python3 note/check-power-magmas.py` from the repository root). The checker uses Python 3.10 or later and the standard library. Leave assertions enabled. All tables are labelled and all computations are deterministic.
 
 ```sh
 python3 check-power-magmas.py
 ```
 
-To typeset the paper, run `pdflatex power-magmas-v1.1.tex` twice with the packages in the preamble available. There are no external figures or bibliography files.
+To typeset the paper, run `pdflatex power-magmas-v1.1.tex` twice from `note/` with the packages in the preamble available. There are no external figures or bibliography files.
 
 ## What the counts measure
 
