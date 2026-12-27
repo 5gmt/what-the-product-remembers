@@ -1,6 +1,6 @@
 # 「一つ」とわかるのは誰か
 
-[概要に戻る](README.md)　／　[三点の例を動かす](https://5gmt.github.io/what-the-product-remembers/demo.html)　／　[数式を追う](note/power-magmas-v1.1.pdf)
+[概要に戻る](README.ja.md)　／　[三点の例を動かす](https://5gmt.github.io/what-the-product-remembers/demo.html?lang=ja)　／　[数式を追う](note/power-magmas-v1.1.pdf)　／　[English](story.en.md)
 
 > To recognize one, we must count to two.
 
@@ -117,7 +117,7 @@ $\lbrace 0\rbrace X=\lbrace 0,1\rbrace$ だから、もう一度 $X$ を掛け�
 一方、 $\lbrace 1,2\rbrace X=\lbrace 1,2\rbrace$ なので、二回掛けても $0$ が出てこない。
 
 同じように $1$ を探すには $\lbrace 0,1\rbrace$、 $2$ を探すには $\lbrace 1,2\rbrace$ を二回掛ける。
-[デモ](https://5gmt.github.io/what-the-product-remembers/demo.html)では、七つの集合を A から G に置き換えた。
+[デモ](https://5gmt.github.io/what-the-product-remembers/demo.html?lang=ja)では、七つの集合を A から G に置き換えた。
 たとえば A に E を右から掛けると C になり、C にもう一度 E を掛けても C になる。
 B に同じ操作をすると、二回とも B になる。
 この違いが、A にある一点が含まれ、B には含まれないことを教えてくれる。
@@ -199,4 +199,4 @@ ChatGPT が数学の議論を展開し、草稿とこの解説を書いた。
 たとえば三点の表 19,683 通りのうち、式 (2) が全入力で成功するものは 678 通りだった。
 この数字を、ほかの式でも判別できない表の割合と解釈することはできない。
 
-[概要に戻る](README.md)
+[概要に戻る](README.ja.md)
